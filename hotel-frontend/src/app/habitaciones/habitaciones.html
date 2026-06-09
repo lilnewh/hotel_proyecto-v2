@@ -1,0 +1,43 @@
+<h1 class="sub-h1">Gestión de Habitaciones</h1>
+
+<form (ngSubmit)="guardar()">
+    <input type="text" placeholder="Número" [(ngModel)]="habitacion.numero" name="numero">
+    <input type="number" placeholder="Piso" [(ngModel)]="habitacion.piso" name="piso">
+    <input type="number" placeholder="Capacidad" [(ngModel)]="habitacion.capacidad" name="capacidad">
+
+    <select [(ngModel)]="habitacion.disponible" name="disponible">
+        <option [ngValue]="true">Disponible</option>
+        <option [ngValue]="false">No disponible</option>
+    </select>
+
+    <button type="submit">{{ editando ? 'Actualizar' : 'Guardar' }}</button>
+    <button type="button" (click)="limpiar()">Limpiar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Número</th>
+            <th>Piso</th>
+            <th>Capacidad</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let h of habitaciones">
+            <td>{{ h.id }}</td>
+            <td>{{ h.numero }}</td>
+            <td>{{ h.piso }}</td>
+            <td>{{ h.capacidad }}</td>
+            <td>{{ h.disponible ? 'Sí' : 'No' }}</td>
+
+            <td>
+                <button type="button" (click)="editar(h)">Editar</button>
+                <button type="button" (click)="eliminar(h.id)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>

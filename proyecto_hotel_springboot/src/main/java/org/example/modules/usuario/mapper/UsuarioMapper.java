@@ -1,0 +1,1 @@
+package org.example.modules.usuario.mapper; import org.example.modules.usuario.dto.*; import org.example.modules.usuario.entity.*; public class UsuarioMapper{ public static UsuarioDTO toDto(Usuario e){return new UsuarioDTO(e.getId(),e.getNombre(),e.getEmail(),null,e.getRol(),e.getActivo());} }

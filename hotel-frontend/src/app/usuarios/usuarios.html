@@ -1,0 +1,81 @@
+<h1 class="sub-h1">Gestión de Usuarios</h1>
+
+<form (ngSubmit)="guardar()">
+
+    <input type="text" placeholder="Nombre" [(ngModel)]="usuario.nombre" name="nombre">
+
+    <input type="email" placeholder="Email" [(ngModel)]="usuario.email" name="email">
+
+    <div class="password-container">
+        <input [type]="mostrarPassword ? 'text' : 'password'" placeholder="Contraseña" [(ngModel)]="usuario.contrasena"
+            name="contrasena">
+
+        <span class="eye-icon" (click)="mostrarPassword = !mostrarPassword">
+
+            {{ mostrarPassword ? '🙈' : '👁️' }}
+
+        </span>
+    </div>
+
+    <select [(ngModel)]="usuario.rol" name="rol">
+        <option value="CLIENTE">Cliente</option>
+        <option value="RECEPCIONISTA">Recepcionista</option>
+        <option value="ADMIN">Admin</option>
+    </select>
+
+    <select [(ngModel)]="usuario.activo" name="activo">
+
+        <option [ngValue]="true">Activo</option>
+        <option [ngValue]="false">Inactivo</option>
+
+    </select>
+
+    <button type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+</form>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @for (u of usuarios; track u.id) {
+
+        <tr>
+            <td>{{u.id}}</td>
+            <td>{{u.nombre}}</td>
+            <td>{{u.email}}</td>
+            <td>{{u.rol}}</td>
+            <td>{{u.activo ? 'Sí' : 'No'}}</td>
+
+            <td>
+
+                <button type="button" (click)="editar(u)">
+                    Editar
+                </button>
+
+                <button type="button" (click)="eliminar(u.id)">
+                    Eliminar
+                </button>
+
+            </td>
+
+        </tr>
+
+        }
+
+    </tbody>
+
+</table>

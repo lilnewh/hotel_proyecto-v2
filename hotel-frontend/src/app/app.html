@@ -1,0 +1,23 @@
+<header class="hero" *ngIf="authService.estaLogueado()">
+
+    <nav class="nav-hotel">
+        <div class="logo">HOTEL LUXURY</div>
+
+        <div class="menu">
+            <button routerLink="/habitaciones">Habitaciones</button>
+            <button routerLink="/usuarios">Usuarios</button>
+            <button routerLink="/tipo-habitacion">Tipo Habitación</button>
+            <button routerLink="/login">Salir</button>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <h1>Sistema de Gestión Hotelera</h1>
+        <p>Administración de habitaciones, clientes y servicios para hoteles de categoría premium.</p>
+    </div>
+
+</header>
+
+<main [class.contenido]="authService.estaLogueado()">
+    <router-outlet></router-outlet>
+</main>

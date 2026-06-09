@@ -1,0 +1,405 @@
+/* =========================
+   1. VARIABLES GLOBALES
+========================= */
+:root {
+    --color-primary: #111827;
+    --color-primary-soft: rgba(10, 17, 32, 0.82);
+    --color-gold: #c9a646;
+    --color-gold-soft: #e8dfcc;
+    --color-danger: #7f1d1d;
+    --color-bg: #f3f5f8;
+    --color-white: #ffffff;
+    --color-text: #111827;
+    --color-muted: #6b7280;
+    --color-border: #e0d4b5;
+
+    --radius-sm: 14px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+
+    --shadow-card: 0 30px 70px rgba(15, 23, 42, 0.22);
+}
+
+/* =========================
+   2. RESET GENERAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+
+}
+
+/* =========================
+   3. HERO Y NAVEGACIÓN
+========================= */
+.hero {
+    min-height: 520px;
+    background-image:
+        linear-gradient(rgba(9, 15, 28, 0.35), rgba(9, 15, 28, 0.65)),
+        url("/img/hotel_img.png");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.nav-hotel {
+    width: 100%;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-primary-soft);
+    backdrop-filter: blur(8px);
+}
+
+.logo {
+    color: var(--color-white);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.menu {
+    display: flex;
+    gap: 16px;
+}
+
+.menu a {
+    color: var(--color-white);
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.menu a:hover {
+    background: var(--color-gold);
+    color: var(--color-primary);
+}
+
+.hero-content {
+    max-width: 850px;
+    padding: 105px 7%;
+}
+
+.hero-content h1 {
+    color: var(--color-white);
+    font-size: 58px;
+    font-weight: 900;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hero-content p {
+    margin-top: 18px;
+    color: #f3f4f6;
+    font-size: 23px;
+    line-height: 1.45;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   4. CONTENIDO GENERAL
+========================= */
+.contenido {
+    width: min(1180px, 92%);
+    margin: -90px auto 60px;
+    position: relative;
+    z-index: 3;
+}
+
+h1 {
+    margin-bottom: 28px;
+    color: var(--color-primary);
+    font-size: 32px;
+    font-weight: 850;
+}
+
+.sub-h1 {
+    color: #c4aa61;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin-top: 12px;
+    background: var(--color-gold);
+    border-radius: 10px;
+}
+
+/* =========================
+   5. FORMULARIOS
+========================= */
+form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fffdf8;
+    color: var(--color-text);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 4px rgba(201, 166, 70, 0.18);
+}
+
+textarea {
+    grid-column: 1 / -1;
+    min-height: 95px;
+}
+
+/* =========================
+   6. BOTONES
+========================= */
+button {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button[type="submit"] {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 1px solid var(--color-gold);
+}
+
+button[type="button"] {
+    background: var(--color-gold-soft);
+    color: var(--color-primary);
+}
+
+/* =========================
+   7. TABLAS
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+thead {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+}
+
+td {
+    border-bottom: 1px solid #eee7d8;
+}
+
+tbody tr:hover {
+    background: #fff8e6;
+}
+
+td button:first-child {
+    background: var(--color-gold);
+    color: var(--color-primary);
+    margin: 5px 5px;
+}
+
+td button:last-child {
+    background: var(--color-danger);
+    color: var(--color-white);
+}
+
+/* =========================
+   8. PASSWORD
+========================= */
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    color: #666;
+    font-size: 20px;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.eye-icon:hover {
+    color: var(--color-gold);
+}
+
+/* =========================
+   9. LOGIN
+========================= */
+.login-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #eef1f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #20293D;
+}
+
+.login-card {
+    width: min(1050px, 95%);
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.login-image {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.65)),
+        url("/img/hotel_img.png");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.login-image-overlay {
+    position: absolute;
+    left: 45px;
+    bottom: 45px;
+    color: var(--color-white);
+}
+
+.login-image-overlay h2 {
+    font-size: 38px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+.login-image-overlay p {
+    margin-top: 10px;
+    color: #e5e7eb;
+}
+
+.login-form {
+    padding: 70px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-form h1 {
+    margin-bottom: 8px;
+    font-size: 46px;
+}
+
+.login-form p {
+    margin-bottom: 32px;
+    color: var(--color-muted);
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-form input {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #d8c9a3;
+}
+
+.login-form button {
+    margin-top: 10px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 1px solid var(--color-gold);
+}
+
+.error {
+    color: #991b1b;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================
+   10. RESPONSIVE
+========================= */
+@media (max-width: 850px) {
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+    }
+
+    .nav-hotel {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .login-card {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        min-height: 260px;
+    }
+
+    .login-form {
+        padding: 40px 25px;
+    }
+}
